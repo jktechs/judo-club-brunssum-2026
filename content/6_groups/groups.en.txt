@@ -4,21 +4,27 @@ Title: Groups
 
 Text:
 
+Below you will find the lesson times and group allocations. The ages listed are guidelines. The actual group allocations are decided by the trainers on an individual basis, to ensure that everyone can train at their own level and is sufficiently challenged. In addition, we offer free supplementary training sessions in the form of competition training for our youth members and fitness/strength training for our senior members. If you’re interested in one of these sessions, please ask your coach whether it’s suitable for you.
+(Competition training takes place on Saturdays from 10.00 to 11.00 on mat 3)
+</br>
+
 ----
 
 Groups:
 
--
+- 
   desc: Beginners until 8 years old
--
+- 
   desc: Reasonably advanced until 8 years old
--
+- 
   desc: Beginners from 9 to 13 years old
--
-  desc: Reasonably advanced from 9 to 13 years old
--
+- 
+  desc: >
+    Reasonably advanced from 9 to 13 years
+    old
+- 
   desc: Advanced from 9 to 13 years old
--
+- 
   desc: Seniors from 14 to 16 years old
--
+- 
   desc: Seniors from 16 years old
