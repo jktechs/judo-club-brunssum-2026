@@ -81,6 +81,10 @@
       hgroup {
           margin-bottom: 0px;
       }
+      .honeypot {
+          position: absolute;
+          left: -9999px;
+      }
       @media (max-width: 1203px) {
           img.logo.big {
               display: none;
