@@ -18,17 +18,23 @@
     }
     </style>
     <main class="main">
+      <article>
         <h1><?= $page->title()->html() ?></h1>
-
-        <?php if ($success): ?>
-        <div class="alert success">
-            <p><?= $success ?></p>
-        </div>
-        <?php else: ?>
-        <?php if (isset($alert['error'])): ?>
-            <div><?= $alert['error'] ?></div>
-        <?php endif ?>
-        <form method="post" action="<?= $page->url() ?>">
+      </article>
+      <?php if ($success): ?>
+        <article>
+          <div class="alert success">
+              <p><?= $success ?></p>
+          </div>
+        </article>
+      <?php else: ?>
+      <?php if (isset($alert['error'])): ?>
+        <article>
+          <div><?= $alert['error'] ?></div>
+        </article>
+      <?php endif ?>
+      <form method="post" action="<?= $page->url() ?>">
+        <article>
             <h3>Member:</h3>
             <div class="honeypot">
                 <label for="website">Website <abbr title="required">*</abbr></label>
@@ -91,6 +97,8 @@
                 <?= isset($alert['nationality']) ? '<span class="alert error">' . esc($alert['nationality']) . '</span>' : '' ?>
               </div>
             </fieldset>
+        </article>
+        <article>
             <h3>Address:</h3>
             <fieldset class="grid">
               <div class="form-row">
@@ -134,6 +142,8 @@
                 <?= isset($alert['country']) ? '<span class="alert error">' . esc($alert['country']) . '</span>' : '' ?>
               </div>
             </fieldset>
+        </article>
+        <article>
             <h3>Address 2:</h3>
             <fieldset class="grid">
               <div class="form-row">
@@ -177,6 +187,8 @@
                 <?= isset($alert['country2']) ? '<span class="alert error">' . esc($alert['country2']) . '</span>' : '' ?>
               </div>
             </fieldset>
+        </article>
+        <article>
             <h3>E-mail:</h3>
             <fieldset class="grid">
               <div class="form-row">
@@ -224,6 +236,8 @@
                 <?= isset($alert['phone-number3']) ? '<span class="alert error">' . esc($alert['phone-number3']) . '</span>' : '' ?>
               </div>
             </fieldset>
+        </article>
+        <article>
             <h3>Previous JBN number (plus previous club):</h3>
             <fieldset class="grid">
               <div class="form-row">
@@ -250,7 +264,10 @@
                 <?= isset($alert['judo-club']) ? '<span class="alert error">' . esc($alert['judo-club']) . '</span>' : '' ?>
               </div>
             </fieldset>
+        </article>
+        <article>
             <input type="submit" name="submit" value="Submit">
+        </article>
         </form>
         <?php endif ?>
     </main>
