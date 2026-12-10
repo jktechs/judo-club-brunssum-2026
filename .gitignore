@@ -1,5 +1,6 @@
 kirby
 media
+site/config/env.php
 
 # System files
 # ------------
