@@ -34,7 +34,11 @@ return function($kirby, $pages, $page) {
             'phone-number3' => get('phone-number3'),
             'jbn-number' => get('jbn-number'),
             'belt' => get('belt'),
-            'judo-club' => get('judo-club')
+            'judo-club' => get('judo-club'),
+            'medical-remarks' => get('medical-remarks'),
+            'avg-check' => get('avg-check'),
+            'photo-check' => get('photo-check'),
+            'honesty-check' => get('honesty-check')
         ];
 
         $rules = [
@@ -46,12 +50,12 @@ return function($kirby, $pages, $page) {
             'nationality' => ['required'],
             'street' => ['required'],
             'number' => ['required', 'integer'],
-            'postcode' => ['required', 'match' => '[0-9]{4}[a-zA-Z]{2}'],
+            'postcode' => ['required', 'match' => '/^[0-9]{4}[a-zA-Z]{2}$/'],
             'city' => ['required'],
             'country' => ['required'],
             'street2' => [],
             'number2' => ['integer'],
-            'postcode2' => ['match' => '[0-9]{4}[a-zA-Z]{2}'],
+            'postcode2' => ['match' => '/^[0-9]{4}[a-zA-Z]{2}$/'],
             'city2' => [],
             'country2' => [],
             'email' => ['required', 'email'],
@@ -61,7 +65,11 @@ return function($kirby, $pages, $page) {
             'phone-number3' => ['tel'],
             'jbn-number' => [],
             'belt' => [],
-            'judo-club' => []
+            'judo-club' => [],
+            'medical-remarks' => [],
+            'avg-check' => ['required', 'match' => '/^1$/'],
+            'photo-check' => ['match' => '/^1$/'],
+            'honesty-check' => ['required', 'match' => '/^1$/']
         ];
 
         $messages = [
@@ -88,7 +96,11 @@ return function($kirby, $pages, $page) {
             'phone-number3' => '',
             'jbn-number' => '',
             'belt' => '',
-            'judo-club' => ''
+            'judo-club' => '',
+            'medical-remarks' => '',
+            'avg-check' => '',
+            'photo-check' => '',
+            'honesty-check' => ''
         ];
 
         // some of the data is invalid
@@ -97,30 +109,69 @@ return function($kirby, $pages, $page) {
 
         } else {
             // the data is fine, let's send the email
+            $data_mapping = [
+                'first_name' => esc($data['first-name']),
+                'initials' => esc($data['initials']),
+                'last_name' => esc($data['last-name']),
+                'birth_date' => esc($data['birth-date']),
+                'gender' => esc($data['gender']),
+                'nationality' => esc($data['nationality']),
+                'street' => esc($data['street']),
+                'number' => esc($data['number']),
+                'postcode' => esc($data['postcode']),
+                'city' => esc($data['city']),
+                'country' => esc($data['country']),
+                'street2' => esc($data['street2']),
+                'number2' => esc($data['number2']),
+                'postcode2' => esc($data['postcode2']),
+                'city2' => esc($data['city2']),
+                'country2' => esc($data['country2']),
+                'email' => esc($data['email']),
+                'email2' => esc($data['email2']),
+                'phone_number' => esc($data['phone-number']),
+                'phone_number2' => esc($data['phone-number2']),
+                'phone_number3' => esc($data['phone-number3']),
+                'jbn_number' => esc($data['jbn-number']),
+                'belt' => esc($data['belt']),
+                'judo_club' => esc($data['judo-club']),
+                'medical_remarks' => esc($data['medical-remarks']),
+                'avg_check' => esc($data['avg-check']),
+                'photo_check' => esc($data['photo-check'] ?? '0'),
+                'honesty_check' => esc($data['honesty-check'])
+            ];
             try {
-                // $kirby->email([
-                //     'template' => 'email',
-                //     'from'     => 'yourcontactform@yourcompany.com',
-                //     'replyTo'  => $data['email'],
-                //     'to'       => 'you@yourcompany.com',
-                //     'subject'  => esc($data['name']) . ' sent you a message from your contact form',
-                //     'data'     => [
-                //         'text'   => esc($data['text']),
-                //         'sender' => esc($data['name'])
-                //     ]
-                // ]);
-
+                $currentLanguage = $kirby->languageCode();
+                $kirby->setCurrentLanguage('nl');
+                $kirby->email([
+                    'template' => 'registration',
+                    'from'     => option("email.transport.username"),
+                    'replyTo'  => $data['email'],
+                    'to'       => option("email.transport.username"),
+                    'subject'  => 'Judo Club Brunssum',
+                    'data'     => $data_mapping
+                ]);
+                $kirby->setCurrentLanguage($currentLanguage);
+                $kirby->email([
+                    'template' => 'registration',
+                    'from'     => option("email.transport.username"),
+                    'replyTo'  => $data['email'],
+                    'to'       => $data['email'],
+                    'subject'  => 'Judo Club Brunssum',
+                    'data'     => $data_mapping
+                ]);
             } catch (Exception $error) {
                 if (option('debug')):
                     $alert['error'] = 'The form could not be sent: <strong>' . $error->getMessage() . '</strong>';
                 else:
                     $alert['error'] = 'The form could not be sent!';
                 endif;
+            } finally {
+                $kirby->setCurrentLanguage($currentLanguage);
             }
 
             // no exception occurred, let's send a success message
             if (empty($alert) === true) {
-                $success = 'Your message has been sent, thank you. We will get back to you soon!';
+                $success = t('registration_success');
                 $data = [];
             }
         }
